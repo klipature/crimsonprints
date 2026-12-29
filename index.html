@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimson Prints | One card, one tap</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-logo">
+      <img src="logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+    </div>
+    <h2 id="gateTitle">Welcome to Crimson Prints</h2>
+    <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
+    <label for="gName">Full name * <input id="gName" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
+    <label for="gRole">Role or business * <input id="gRole" autocomplete="organization-title" placeholder="e.g. Product Designer" required></label>
+    <label for="gMail">Email address * <input id="gMail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label for="gPhone">Phone number * <input id="gPhone" type="tel" autocomplete="tel" placeholder="+000 000 0000" required></label>
+    <p class="gate-err" id="gErr" role="alert" hidden></p>
+    <button class="gate-submit" type="submit">Continue to website →</button>
+  </form>
+</div>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
+<nav>
+  <a href="#home" class="brand"><img src="logo.png" class="logo-light" alt="" width="48" height="48"><img src="logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#design">Design a card</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="home">
+<header>
+  <div>
+    <h1>Hand it over once. Keep it for good.</h1>
+    <p>An NFC business card that opens your profile on someone’s phone with a single tap.</p>
+    <a class="btn" href="#make">Make your profile</a>
+  </div>
+  <div class="card-stage">
+    <div class="tap-phone" aria-hidden="true">
+      <div class="tap-phone-notch"></div>
+      <div class="tap-phone-screen">
+        <div class="tap-phone-av" id="tAv">YN</div>
+        <div class="tap-phone-name" id="tName">Your Name</div>
+        <div class="tap-phone-role" id="tRole">Your role</div>
+        <div class="tap-phone-badge">✓ Profile opened</div>
+      </div>
+    </div>
+    <div class="nfc-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+    <button class="card" id="card" type="button" aria-label="Tap the card to open the profile">
+      <strong>Crimson Prints )))</strong>
+      <span><b id="cName">Your Name</b><br><span id="cRole">Your role</span></span>
+    </button>
+  </div>
+</header>
+
+<section class="try" id="make">
+  <div>
+    <h2>Try it yourself</h2>
+    <p>Type your details, then tap the crimson card above or the button below.</p>
+    <input id="name" placeholder="Name" aria-label="Name" maxlength="30">
+    <input id="role" placeholder="Role" aria-label="Role" maxlength="40">
+    <input id="mail" placeholder="Email" aria-label="Email" type="email">
+    <button id="tap">Tap card</button>
+  </div>
+  <div class="phone" aria-live="polite">
+    <div class="profile" id="profile">
+      <div class="avatar" id="av">YN</div>
+      <h3 id="pName">Your Name</h3>
+      <p id="pRole">Your role</p>
+      <p id="pMail">you@example.com</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li>Set up your profile with your contact details and links.</li>
+    <li>Hold your card near a phone that reads NFC.</li>
+    <li>Your profile opens in the browser, ready to save.</li>
+  </ol>
+</section>
+
+</main>
+
+<main id="design" hidden>
+<section>
+  <div class="catalog-head">
+    <div>
+      <h1>Design catalogs</h1>
+      <p>Hover any card for a back sneak peek, then click it to add your details.</p>
+    </div>
+    <button id="startBlank" class="btn-outline" type="button">Start from blank →</button>
+  </div>
+  <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Card design catalogs"></div>
+  <div id="catalogs"></div>
+</section>
+</main>
+
+<main id="editor" hidden>
+<section class="try">
+  <div>
+    <button id="backToCatalog" class="btn-back" type="button">← Back to catalogs</button>
+    <h1>Design your card</h1>
+    <p class="selected-tpl" id="selectedTpl" hidden></p>
+    <label>Name <input id="dName" value="Your Name" maxlength="28"></label>
+    <label>Title or business <input id="dRole" value="Your role" maxlength="36"></label>
+    <label>Phone (back) <input id="dPhone" maxlength="24" placeholder="+000 000 0000"></label>
+    <label>Email (back) <input id="dEmail" maxlength="40" placeholder="you@example.com"></label>
+    <label>Website (back) <input id="dWeb" maxlength="40" placeholder="example.com"></label>
+    <div class="color-row">
+      <label>Card colour <input id="dBg" type="color" value="#9e1b32"></label>
+      <label>Text colour <input id="dInk" type="color" value="#ffffff"></label>
+    </div>
+    <label id="patLabel">Pattern</label>
+    <div class="pat-group" id="patGroup" role="group" aria-labelledby="patLabel">
+      <button class="pat-btn" type="button" data-pat="none" aria-pressed="true">None</button>
+      <button class="pat-btn" type="button" data-pat="stripe" aria-pressed="false">Stripes</button>
+      <button class="pat-btn" type="button" data-pat="rings" aria-pressed="false">Rings</button>
+    </div>
+    <input type="hidden" id="dPat" value="none">
+    <label>Logo <input id="dLogo" type="file" accept="image/*"></label>
+    <button id="dLogoDel" class="btn-del" type="button" hidden>Delete logo</button>
+  </div>
+  <div>
+    <h3>Front</h3>
+    <canvas id="cv" width="1012" height="638" style="width:100%;border-radius:18px" role="img" aria-label="Preview of your card"></canvas>
+    <h3 style="margin-top:20px">Back</h3>
+    <canvas id="cvB" width="1012" height="638" style="width:100%;border-radius:18px" role="img" aria-label="Preview of the back of your card"></canvas>
+    <button id="save">Download front and back</button>
+  </div>
+</section>
+</main>
+
+<main id="about" hidden>
+<section>
+  <h1>About Crimson Prints</h1>
+  <p>Paper cards run out, get lost and go out of date. Crimson Prints is a single NFC card that points to a profile you can change at any time.</p>
+  <h2 style="margin-top:40px">What we care about</h2>
+  <ol>
+    <li>Sharing your details should take one tap.</li>
+    <li>You decide what appears on your profile.</li>
+    <li>One card that lasts means less paper thrown away.</li>
+  </ol>
+</section>
+</main>
+
+<main id="contact" hidden>
+<section>
+  <h1>Contact us</h1>
+  <p>Send a question and it opens in your email app.</p>
+  <form id="form" style="max-width:480px">
+    <input id="fName" placeholder="Your name" aria-label="Your name" required>
+    <input id="fMail" type="email" placeholder="Your email" aria-label="Your email" required>
+    <textarea id="fMsg" rows="5" placeholder="Message" aria-label="Message" required></textarea>
+    <button>Send message</button>
+  </form>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Crimson Prints. Demo page. <button id="editDetails" class="footer-link" type="button">Edit your details</button></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
