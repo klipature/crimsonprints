@@ -218,6 +218,16 @@ $('featureGrid').innerHTML = FEATURES.map(([title, text, icon]) => `
   $('qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${cells.join('')}</svg>`;
 })();
 
+/* About phone animation: plays each time the phone scrolls into view; tap the phone to replay */
+(function animatePhone(){
+  const box = document.querySelector('.pres-visual');
+  if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.classList.add('armed');
+  const play = () => { box.classList.remove('play'); void box.offsetWidth; box.classList.add('play'); };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else box.classList.remove('play'); }, {threshold: .35}).observe(box);
+  box.addEventListener('click', play);
+})();
+
 function route(){
   const hash = location.hash.slice(1);
   const page = ['design','editor','about','contact'].includes(hash) ? hash : 'home';
