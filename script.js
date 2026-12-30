@@ -228,10 +228,45 @@ $('featureGrid').innerHTML = FEATURES.map(([title, text, icon]) => `
   box.addEventListener('click', play);
 })();
 
+/* Mobile dropdown menu */
+(function mobileMenu(){
+  const btn = $('menuBtn'), links = $('navLinks');
+  if (!btn || !links) return;
+  const set = open => {
+    links.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => set(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (!btn.contains(e.target) && !links.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width: 701px)').addEventListener('change', () => set(false));
+})();
+
+/* Home card animation: plays once the card has scrolled into main view (and again each time it comes back) */
+let stageVisible = false, stageTimer = 0;
+function stageCheck(){
+  const stage = document.querySelector('.card-stage');
+  if (!stage) return;
+  clearTimeout(stageTimer);
+  if (stageVisible && !document.body.classList.contains('locked')) {
+    stageTimer = setTimeout(() => stage.classList.add('in-view'), 350);
+  } else {
+    stage.classList.remove('in-view');
+  }
+}
+(function watchStage(){
+  const stage = document.querySelector('.card-stage');
+  if (!stage || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => { stageVisible = e.isIntersecting; stageCheck(); }, {threshold: .7}).observe(stage);
+})();
+
 function route(){
   const hash = location.hash.slice(1);
   const page = ['design','editor','about','contact'].includes(hash) ? hash : 'home';
   document.querySelectorAll('main').forEach(m => m.hidden = m.id !== page);
+  document.querySelectorAll('.nav-links a').forEach(a => a.getAttribute('href') === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (hash === 'make' || hash === 'how') $(hash).scrollIntoView();
   else window.scrollTo(0, 0);
 }
@@ -344,6 +379,7 @@ function lockGate(){
 function unlockGate(){
   $('gate').hidden = true;
   document.body.classList.remove('locked');
+  stageCheck();
   gateTargets().forEach(el => { if (el) el.inert = false; });
 }
 

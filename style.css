@@ -47,13 +47,30 @@ input[type=color]:hover{transform:scale(1.06)}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
-nav{max-width:1040px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px}
+nav{position:relative;z-index:60;max-width:1040px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px}
 nav a{color:var(--ink);text-decoration:none}
 .brand{margin:0;display:flex;align-items:center;gap:10px;font-weight:bold}
 .logo-dark{display:none}
 [data-theme="dark"] .logo-light{display:none}
 [data-theme="dark"] .logo-dark{display:block}
 .nav-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+/* Mobile dropdown menu */
+.menu-btn{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:46px;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--toggle-bg);cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--tap);text-decoration-thickness:3px;text-underline-offset:7px}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+  nav{flex-wrap:nowrap;padding:14px 20px}
+  .menu-btn{display:flex}
+  .nav-links{display:none;position:absolute;top:calc(100% - 2px);left:20px;right:20px;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 36px var(--shadow);padding:8px;transform-origin:top right}
+  .nav-links.open{display:flex;animation:menuDrop .22s ease}
+  .nav-links a{padding:14px 16px;border-radius:10px;font-weight:bold}
+  .nav-links a:hover,.nav-links a[aria-current="page"]{background:var(--toggle-hover)}
+  .nav-links a[aria-current="page"]{text-decoration:none}
+}
 .theme-btn{position:fixed;bottom:20px;right:20px;z-index:2100;font:inherit;font-size:.92rem;font-weight:bold;background:var(--toggle-bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;margin:0;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 18px var(--shadow);transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
 .theme-btn:hover{background:var(--toggle-hover)}
 
@@ -139,16 +156,16 @@ button,.btn{font:inherit;font-weight:bold;background:var(--tap);color:var(--btn-
 .nfc-waves{position:absolute;z-index:3;right:29%;top:50%;width:52px;height:52px;transform:translateY(-50%);pointer-events:none;opacity:0;transition:opacity .2s ease}
 .nfc-waves span{position:absolute;inset:0;border:3px solid var(--tap);border-radius:50%;opacity:0}
 
-.card-stage:hover .card,.card-stage:focus-within .card{transform:translate(0,2%) rotate(-5deg) scale(.64);box-shadow:0 16px 32px var(--shadow);animation:cardTap .6s cubic-bezier(.22,1,.36,1)}
-.card-stage:hover .tap-phone,.card-stage:focus-within .tap-phone{opacity:1;transform:translate(0,-50%) rotate(3deg) scale(1)}
-.card-stage:hover .tap-phone-av,.card-stage:focus-within .tap-phone-av{opacity:1;transform:scale(1)}
-.card-stage:hover .tap-phone-name,.card-stage:focus-within .tap-phone-name{opacity:1;transform:none}
-.card-stage:hover .tap-phone-role,.card-stage:focus-within .tap-phone-role{opacity:.8;transform:none}
-.card-stage:hover .tap-phone-badge,.card-stage:focus-within .tap-phone-badge{opacity:1;transform:none}
-.card-stage:hover .nfc-waves,.card-stage:focus-within .nfc-waves{opacity:1}
-.card-stage:hover .nfc-waves span,.card-stage:focus-within .nfc-waves span{animation:nfcPulse 1.2s ease-out infinite}
-.card-stage:hover .nfc-waves span:nth-child(2),.card-stage:focus-within .nfc-waves span:nth-child(2){animation-delay:.3s}
-.card-stage:hover .nfc-waves span:nth-child(3),.card-stage:focus-within .nfc-waves span:nth-child(3){animation-delay:.6s}
+.card-stage:hover .card,.card-stage:focus-within .card,.card-stage.in-view .card{transform:translate(0,2%) rotate(-5deg) scale(.64);box-shadow:0 16px 32px var(--shadow);animation:cardTap .6s cubic-bezier(.22,1,.36,1)}
+.card-stage:hover .tap-phone,.card-stage:focus-within .tap-phone,.card-stage.in-view .tap-phone{opacity:1;transform:translate(0,-50%) rotate(3deg) scale(1)}
+.card-stage:hover .tap-phone-av,.card-stage:focus-within .tap-phone-av,.card-stage.in-view .tap-phone-av{opacity:1;transform:scale(1)}
+.card-stage:hover .tap-phone-name,.card-stage:focus-within .tap-phone-name,.card-stage.in-view .tap-phone-name{opacity:1;transform:none}
+.card-stage:hover .tap-phone-role,.card-stage:focus-within .tap-phone-role,.card-stage.in-view .tap-phone-role{opacity:.8;transform:none}
+.card-stage:hover .tap-phone-badge,.card-stage:focus-within .tap-phone-badge,.card-stage.in-view .tap-phone-badge{opacity:1;transform:none}
+.card-stage:hover .nfc-waves,.card-stage:focus-within .nfc-waves,.card-stage.in-view .nfc-waves{opacity:1}
+.card-stage:hover .nfc-waves span,.card-stage:focus-within .nfc-waves span,.card-stage.in-view .nfc-waves span{animation:nfcPulse 1.2s ease-out infinite}
+.card-stage:hover .nfc-waves span:nth-child(2),.card-stage:focus-within .nfc-waves span:nth-child(2),.card-stage.in-view .nfc-waves span:nth-child(2){animation-delay:.3s}
+.card-stage:hover .nfc-waves span:nth-child(3),.card-stage:focus-within .nfc-waves span:nth-child(3),.card-stage.in-view .nfc-waves span:nth-child(3){animation-delay:.6s}
 
 @keyframes cardTap{
   0%{transform:none}
@@ -172,7 +189,7 @@ ol{padding-left:22px}li{margin-bottom:12px}
 footer{border-top:1px solid var(--footer-line);padding-bottom:84px;transition:border-color .25s ease}
 /* About page: link-in-bio preview and feature grid */
 .about-block{border-top:1px solid var(--footer-line)}
-.pres-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:center}
+.pres-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;align-items:center}
 .pres-copy h2,#features h2{line-height:1.2}
 .pres-copy>p{max-width:46ch}
 .pres-list{list-style:none;padding:0;margin-top:28px;display:grid;gap:20px}
@@ -214,13 +231,14 @@ footer{border-top:1px solid var(--footer-line);padding-bottom:84px;transition:bo
 .feature p{font-size:.9rem;opacity:.8;max-width:34ch}
 
 @media(max-width:560px){
-  .pres-visual{display:flex;flex-direction:column;gap:14px}
-  .float-card{position:static;width:auto;max-width:250px;margin:0 auto}
-  .float-qr{width:150px}
+  .pres-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+  .link-phone{grid-column:1/-1}
+  .float-card{position:static;width:auto;max-width:none;margin:0}
+  body.locked .theme-btn{display:none}
 }
 @media(max-width:520px){
   .tap-phone{width:34%;min-width:96px}
-  .card-stage:hover .card,.card-stage:focus-within .card{transform:translate(0,2%) rotate(-4deg) scale(.62)}
+  .card-stage:hover .card,.card-stage:focus-within .card,.card-stage.in-view .card{transform:translate(0,2%) rotate(-4deg) scale(.62)}
   .nfc-waves{right:30%;width:40px;height:40px}
 }
 /* About phone: contents pop in one by one, then the side cards float gently */
