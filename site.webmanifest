@@ -1,0 +1,21 @@
+{
+  "name": "Crimson Prints",
+  "short_name": "Crimson",
+  "description": "NFC business cards you design and update any time.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e9eef6",
+  "theme_color": "#9e1b32",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

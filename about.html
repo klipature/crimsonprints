@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Crimson Prints</title>
+<meta name="description" content="Crimson Prints makes NFC business cards that open a profile you control. Learn what we care about and what a digital business card can hold.">
+<link rel="canonical" href="https://crimsonprints.vercel.app/about">
+<meta name="theme-color" content="#e9eef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crimson Prints">
+<meta property="og:title" content="About | Crimson Prints">
+<meta property="og:description" content="Crimson Prints makes NFC business cards that open a profile you control. Learn what we care about and what a digital business card can hold.">
+<meta property="og:url" content="https://crimsonprints.vercel.app/about">
+<meta property="og:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimson Prints NFC business card tapping a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About | Crimson Prints">
+<meta name="twitter:description" content="Crimson Prints makes NFC business cards that open a profile you control. Learn what we care about and what a digital business card can hold.">
+<meta name="twitter:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/about.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Crimson Prints","url":"https://crimsonprints.vercel.app/","logo":"https://crimsonprints.vercel.app/icons/icon-512.png"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-logo">
+      <img src="images/logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+    </div>
+    <h2 id="gateTitle">Welcome to Crimson Prints</h2>
+    <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
+    <label for="gName">Full name * <input id="gName" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
+    <label for="gRole">Role or business * <input id="gRole" autocomplete="organization-title" placeholder="e.g. Product Designer" required></label>
+    <label for="gMail">Email address * <input id="gMail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label for="gPhone">Phone number * <input id="gPhone" type="tel" autocomplete="tel" placeholder="+000 000 0000" required></label>
+    <p class="gate-err" id="gErr" role="alert" hidden></p>
+    <button class="gate-submit" type="submit">Continue to website →</button>
+  </form>
+</div>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="brand" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="48" height="48"><img src="images/logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design a card</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="page-head about-head">
+  <p class="eyebrow">About us</p>
+  <h1>About Crimson Prints</h1>
+  <p class="lead">Paper cards run out, get lost and go out of date. Crimson Prints is a single NFC card that points to a profile you can change at any time.</p>
+</section>
+
+<section id="values" aria-labelledby="valuesTitle">
+  <h2 id="valuesTitle">What we care about</h2>
+  <ul class="steps plain">
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Sharing takes one tap</h3><p>Handing over your details should be quick and easy for everyone involved.</p></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>You decide what appears</h3><p>Your profile shows what you choose, and you can change it whenever you like.</p></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span><h3>One card that lasts</h3><p>A single card replaces stacks of paper that get thrown away.</p></li>
+  </ul>
+</section>
+
+<section class="about-block" id="presence" aria-labelledby="presenceTitle">
+  <div class="pres-grid">
+    <div class="pres-copy">
+      <h2 id="presenceTitle">The tap opens a page you control</h2>
+      <p>Put your links, bookings and social profiles on one page. Print a QR code on the same card so anyone without NFC can open it too.</p>
+      <ul class="pres-list">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>One page for every link</h3><p>Bring your portfolio, booking page and social profiles together in a mobile-friendly page.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg></span><div><h3>A QR code on every card</h3><p>Print it on flyers and packaging, or send it in a message. It opens the same page as the tap.</p></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><div><h3>Share it anywhere</h3><p>Paste your link in an Instagram, TikTok or X bio and send people straight to your details.</p></div></li>
+      </ul>
+    </div>
+    <div class="pres-visual">
+      <div class="link-phone" aria-hidden="true">
+        <div class="link-phone-notch"></div>
+        <div class="lp-av" id="lAv">YN</div>
+        <div class="lp-name" id="lName">Your Name</div>
+        <div class="lp-role" id="lRole">Your role</div>
+        <div class="lp-links">
+          <div class="lp-link">My portfolio <i>›</i></div>
+          <div class="lp-link">Book a consultation <i>›</i></div>
+          <div class="lp-link">Latest YouTube video <i>›</i></div>
+          <div class="lp-link">Follow on Instagram <i>›</i></div>
+        </div>
+      </div>
+      <div class="float-card float-stat" aria-hidden="true"><strong>1,280</strong><span>contacts saved this week (sample)</span></div>
+      <div class="float-card float-qr" aria-hidden="true"><b>Scan to connect</b><div class="qr" id="qr"></div><span>Opens your card</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-block" id="features" aria-labelledby="featuresTitle">
+  <h2 id="featuresTitle">Why a digital business card?</h2>
+  <p class="features-intro">Everything a paper card can’t hold, one tap away. Turn each section on or off to suit your business.</p>
+  <div class="feature-grid" id="featureGrid"></div>
+</section>
+
+<section>
+  <div class="cta-band">
+    <div><h2>Make your own card</h2><p>Pick a design and personalise it in a few minutes.</p></div>
+    <div class="btn-row"><a class="btn" href="design.html">Browse designs</a><a class="btn-light" href="contact.html">Contact us</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="index.html" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="40" height="40"><img src="images/logo-dark.png" class="logo-dark" alt="" width="40" height="40">Crimson Prints</a>
+      <p class="foot-about">NFC business cards you design yourself and update any time.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design a card</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Get started</p>
+      <ul>
+        <li><a href="design.html">Browse designs</a></li>
+        <li><a href="editor.html">Start from blank</a></li>
+        <li><button id="editDetails" class="footer-link" type="button">Edit your details</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-base">© <span data-year></span> Crimson Prints. All rights reserved.</p>
+</footer>
+<script src="js/shared.js" defer></script>
+<script src="js/about.js" defer></script>
+</body>
+</html>

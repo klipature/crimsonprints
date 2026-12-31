@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design your card | Crimson Prints</title>
+<meta name="description" content="Design the front and back of your business card with live previews. Choose colours, a pattern, your text and logo, then download your design.">
+<link rel="canonical" href="https://crimsonprints.vercel.app/editor">
+<meta name="theme-color" content="#e9eef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crimson Prints">
+<meta property="og:title" content="Design your card | Crimson Prints">
+<meta property="og:description" content="Design the front and back of your business card with live previews. Choose colours, a pattern, your text and logo, then download your design.">
+<meta property="og:url" content="https://crimsonprints.vercel.app/editor">
+<meta property="og:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimson Prints NFC business card tapping a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Design your card | Crimson Prints">
+<meta name="twitter:description" content="Design the front and back of your business card with live previews. Choose colours, a pattern, your text and logo, then download your design.">
+<meta name="twitter:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-logo">
+      <img src="images/logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+    </div>
+    <h2 id="gateTitle">Welcome to Crimson Prints</h2>
+    <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
+    <label for="gName">Full name * <input id="gName" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
+    <label for="gRole">Role or business * <input id="gRole" autocomplete="organization-title" placeholder="e.g. Product Designer" required></label>
+    <label for="gMail">Email address * <input id="gMail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label for="gPhone">Phone number * <input id="gPhone" type="tel" autocomplete="tel" placeholder="+000 000 0000" required></label>
+    <p class="gate-err" id="gErr" role="alert" hidden></p>
+    <button class="gate-submit" type="submit">Continue to website →</button>
+  </form>
+</div>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="brand" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="48" height="48"><img src="images/logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="design.html" aria-current="page">Design a card</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="try">
+  <div class="editor-form">
+    <a class="btn-back" href="design.html">← Back to catalogs</a>
+    <h1>Design your card</h1>
+    <p class="selected-tpl" id="selectedTpl" hidden></p>
+    <label>Name <input id="dName" value="Your Name" maxlength="28" autocomplete="off"></label>
+    <label>Title or business <input id="dRole" value="Your role" maxlength="36" autocomplete="off"></label>
+    <label>Phone (back) <input id="dPhone" maxlength="24" placeholder="+000 000 0000" autocomplete="off"></label>
+    <label>Email (back) <input id="dEmail" maxlength="40" placeholder="you@example.com" autocomplete="off"></label>
+    <label>Website (back) <input id="dWeb" maxlength="40" placeholder="example.com" autocomplete="off"></label>
+    <div class="color-row">
+      <label>Card colour <input id="dBg" type="color" value="#9e1b32"></label>
+      <label>Text colour <input id="dInk" type="color" value="#ffffff"></label>
+    </div>
+    <p id="patLabel" class="field-label">Pattern</p>
+    <div class="pat-group" id="patGroup" role="group" aria-labelledby="patLabel">
+      <button class="pat-btn" type="button" data-pat="none" aria-pressed="true">None</button>
+      <button class="pat-btn" type="button" data-pat="stripe" aria-pressed="false">Stripes</button>
+      <button class="pat-btn" type="button" data-pat="rings" aria-pressed="false">Rings</button>
+    </div>
+    <input type="hidden" id="dPat" value="none">
+    <label>Logo <input id="dLogo" type="file" accept="image/*"></label>
+    <button id="dLogoDel" class="btn-del" type="button" hidden>Delete logo</button>
+  </div>
+  <div class="editor-preview">
+    <h2>Front</h2>
+    <canvas id="cv" class="editor-canvas" width="1012" height="638" role="img" aria-label="Preview of the front of your card"></canvas>
+    <h2>Back</h2>
+    <canvas id="cvB" class="editor-canvas" width="1012" height="638" role="img" aria-label="Preview of the back of your card"></canvas>
+    <div class="editor-actions">
+      <button id="save" class="btn" type="button">Download front and back</button>
+      <button id="request" class="btn-secondary" type="button">Request this card</button>
+    </div>
+    <p class="editor-note">“Request this card” opens an email to us with your design details. Attach the downloaded front and back images before you send it.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="index.html" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="40" height="40"><img src="images/logo-dark.png" class="logo-dark" alt="" width="40" height="40">Crimson Prints</a>
+      <p class="foot-about">NFC business cards you design yourself and update any time.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design a card</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Get started</p>
+      <ul>
+        <li><a href="design.html">Browse designs</a></li>
+        <li><a href="editor.html">Start from blank</a></li>
+        <li><button id="editDetails" class="footer-link" type="button">Edit your details</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-base">© <span data-year></span> Crimson Prints. All rights reserved.</p>
+</footer>
+<script src="js/shared.js" defer></script>
+<script src="js/catalog.js" defer></script>
+<script src="js/editor.js" defer></script>
+</body>
+</html>

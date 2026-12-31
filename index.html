@@ -1,18 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crimson Prints | One card, one tap</title>
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<title>Crimson Prints | NFC business cards you tap to share</title>
+<meta name="description" content="Design an NFC business card that opens your profile on someone’s phone with one tap. Update your details any time. No app needed for the person you meet.">
+<link rel="canonical" href="https://crimsonprints.vercel.app/">
+<meta name="theme-color" content="#e9eef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crimson Prints">
+<meta property="og:title" content="Crimson Prints | NFC business cards you tap to share">
+<meta property="og:description" content="Design an NFC business card that opens your profile on someone’s phone with one tap. Update your details any time. No app needed for the person you meet.">
+<meta property="og:url" content="https://crimsonprints.vercel.app/">
+<meta property="og:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimson Prints NFC business card tapping a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crimson Prints | NFC business cards you tap to share">
+<meta name="twitter:description" content="Design an NFC business card that opens your profile on someone’s phone with one tap. Update your details any time. No app needed for the person you meet.">
+<meta name="twitter:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/cards.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Crimson Prints","url":"https://crimsonprints.vercel.app/","logo":"https://crimsonprints.vercel.app/icons/icon-512.png"}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
   <form class="gate-card" id="gateForm" novalidate>
     <div class="gate-logo">
-      <img src="logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
-      <img src="logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
     </div>
     <h2 id="gateTitle">Welcome to Crimson Prints</h2>
     <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
@@ -25,23 +50,27 @@
   </form>
 </div>
 <button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
-<nav>
-  <a href="#home" class="brand"><img src="logo.png" class="logo-light" alt="" width="48" height="48"><img src="logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="brand" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="48" height="48"><img src="images/logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
-    <a href="#home">Home</a>
-    <a href="#design">Design a card</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="design.html">Design a card</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
   </div>
 </nav>
-
-<main id="home">
-<header>
+<main id="main" tabindex="-1">
+<section class="hero">
   <div>
+    <p class="eyebrow">NFC business cards</p>
     <h1>Hand it over once. Keep it for good.</h1>
-    <p>An NFC business card that opens your profile on someone’s phone with a single tap.</p>
-    <a class="btn" href="#make">Make your profile</a>
+    <p class="lead">An NFC business card that opens your profile on someone’s phone with a single tap.</p>
+    <div class="btn-row">
+      <a class="btn" href="#make">Make your profile</a>
+      <a class="btn-secondary" href="design.html">Browse card designs</a>
+    </div>
+    <p class="hero-note">Move your pointer over the card, or just scroll, to watch it tap a phone.</p>
   </div>
   <div class="card-stage">
     <div class="tap-phone" aria-hidden="true">
@@ -59,16 +88,36 @@
       <span><b id="cName">Your Name</b><br><span id="cRole">Your role</span></span>
     </button>
   </div>
-</header>
+</section>
+
+<section class="benefits" aria-label="Why Crimson Prints">
+  <ul class="benefit-list">
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><strong>One tap to share</strong><span>Hold the card near a phone and your profile opens.</span></div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></span><div><strong>Update any time</strong><span>Change your details and links without reprinting.</span></div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><div><strong>Nothing to install</strong><span>The person you meet doesn’t need an app. A QR code covers older phones.</span></div></li>
+  </ul>
+</section>
+
+<section id="how" aria-labelledby="howTitle">
+  <div class="section-head"><p class="eyebrow">How it works</p><h2 id="howTitle">Three steps from card to contact</h2></div>
+  <ol class="steps">
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span><h3>Set up your profile</h3><p>Add your contact details, links and photos to one mobile-friendly page.</p></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><h3>Tap or scan</h3><p>Hold your card near a phone that reads NFC, or let them scan the QR code printed on it.</p></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><h3>They save your details</h3><p>Your profile opens in the browser, ready to save.</p></li>
+  </ol>
+</section>
 
 <section class="try" id="make">
   <div>
     <h2>Try it yourself</h2>
-    <p>Type your details, then tap the crimson card above or the button below.</p>
-    <input id="name" placeholder="Name" aria-label="Name" maxlength="30">
-    <input id="role" placeholder="Role" aria-label="Role" maxlength="40">
-    <input id="mail" placeholder="Email" aria-label="Email" type="email">
-    <button id="tap">Tap card</button>
+    <p>Type your details and watch the card and phone update. Then tap the crimson card above or the button below.</p>
+    <label for="name">Name</label>
+    <input id="name" maxlength="30" autocomplete="name" placeholder="Your name">
+    <label for="role">Role</label>
+    <input id="role" maxlength="40" autocomplete="organization-title" placeholder="Your role">
+    <label for="mail">Email</label>
+    <input id="mail" type="email" autocomplete="email" placeholder="you@example.com">
+    <button id="tap" type="button">Tap card</button>
   </div>
   <div class="phone" aria-live="polite">
     <div class="profile" id="profile">
@@ -80,147 +129,115 @@
   </div>
 </section>
 
-<section id="how">
-  <h2>How it works</h2>
-  <ol>
-    <li>Set up your profile with your contact details and links.</li>
-    <li>Hold your card near a phone that reads NFC.</li>
-    <li>Your profile opens in the browser, ready to save.</li>
-  </ol>
+<section id="designs" aria-labelledby="designsTitle">
+  <div class="section-head"><p class="eyebrow">Designs</p><h2 id="designsTitle">Start from a design you like</h2><p>Pick a layout, then change the colours, text, pattern and logo to make it yours.</p></div>
+  <div class="cat-grid" id="pickGrid">
+      <a class="cat-card" href="editor.html?design=crimson-sig" aria-label="Crimson Signature, None pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#9e1b32;color:#ffffff">
+              
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Your Name</strong><span>Founder</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#9e1b32;color:#ffffff">
+              
+              <div class="cat-back-top"><strong>Your Name</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Crimson Signature</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#9e1b32"></span><span class="cat-dot" style="background:#ffffff"></span> None</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=midnight-gold" aria-label="Midnight Gold, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#111827;color:#ffb703">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffb703" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Elena Brooks</strong><span>Managing Partner</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#111827;color:#ffb703">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffb703" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Elena Brooks</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Midnight Gold</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#111827"></span><span class="cat-dot" style="background:#ffb703"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=amber-pulse" aria-label="Amber Pulse, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#ffb703;color:#14213d">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#14213d" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Tobi Adeyemi</strong><span>Photographer</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#ffb703;color:#14213d">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#14213d" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Tobi Adeyemi</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Amber Pulse</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#ffb703"></span><span class="cat-dot" style="background:#14213d"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a></div>
+  <p class="more-link"><a class="btn-outline" href="design.html">See all designs →</a></p>
 </section>
 
-</main>
-
-<main id="design" hidden>
 <section>
-  <div class="catalog-head">
+  <div class="cta-band">
+    <div><h2>Ready to make your card?</h2><p>Pick a design, add your details and download your front and back.</p></div>
+    <div class="btn-row"><a class="btn" href="design.html">Design your card</a><a class="btn-light" href="contact.html">Ask us a question</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
     <div>
-      <h1>Design catalogs</h1>
-      <p>Hover any card for a back sneak peek, then click it to add your details.</p>
+      <a class="brand" href="index.html" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="40" height="40"><img src="images/logo-dark.png" class="logo-dark" alt="" width="40" height="40">Crimson Prints</a>
+      <p class="foot-about">NFC business cards you design yourself and update any time.</p>
     </div>
-    <button id="startBlank" class="btn-outline" type="button">Start from blank →</button>
-  </div>
-  <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Card design catalogs"></div>
-  <div id="catalogs"></div>
-</section>
-</main>
-
-<main id="editor" hidden>
-<section class="try">
-  <div>
-    <button id="backToCatalog" class="btn-back" type="button">← Back to catalogs</button>
-    <h1>Design your card</h1>
-    <p class="selected-tpl" id="selectedTpl" hidden></p>
-    <label>Name <input id="dName" value="Your Name" maxlength="28"></label>
-    <label>Title or business <input id="dRole" value="Your role" maxlength="36"></label>
-    <label>Phone (back) <input id="dPhone" maxlength="24" placeholder="+000 000 0000"></label>
-    <label>Email (back) <input id="dEmail" maxlength="40" placeholder="you@example.com"></label>
-    <label>Website (back) <input id="dWeb" maxlength="40" placeholder="example.com"></label>
-    <div class="color-row">
-      <label>Card colour <input id="dBg" type="color" value="#9e1b32"></label>
-      <label>Text colour <input id="dInk" type="color" value="#ffffff"></label>
-    </div>
-    <label id="patLabel">Pattern</label>
-    <div class="pat-group" id="patGroup" role="group" aria-labelledby="patLabel">
-      <button class="pat-btn" type="button" data-pat="none" aria-pressed="true">None</button>
-      <button class="pat-btn" type="button" data-pat="stripe" aria-pressed="false">Stripes</button>
-      <button class="pat-btn" type="button" data-pat="rings" aria-pressed="false">Rings</button>
-    </div>
-    <input type="hidden" id="dPat" value="none">
-    <label>Logo <input id="dLogo" type="file" accept="image/*"></label>
-    <button id="dLogoDel" class="btn-del" type="button" hidden>Delete logo</button>
-  </div>
-  <div>
-    <h3>Front</h3>
-    <canvas id="cv" width="1012" height="638" style="width:100%;border-radius:18px" role="img" aria-label="Preview of your card"></canvas>
-    <h3 style="margin-top:20px">Back</h3>
-    <canvas id="cvB" width="1012" height="638" style="width:100%;border-radius:18px" role="img" aria-label="Preview of the back of your card"></canvas>
-    <button id="save">Download front and back</button>
-  </div>
-</section>
-</main>
-
-<main id="about" hidden>
-<section>
-  <h1>About Crimson Prints</h1>
-  <p>Paper cards run out, get lost and go out of date. Crimson Prints is a single NFC card that points to a profile you can change at any time.</p>
-  <h2 style="margin-top:40px">What we care about</h2>
-  <ol>
-    <li>Sharing your details should take one tap.</li>
-    <li>You decide what appears on your profile.</li>
-    <li>One card that lasts means less paper thrown away.</li>
-  </ol>
-</section>
-
-<section class="about-block" id="presence" aria-labelledby="presenceTitle">
-  <div class="pres-grid">
-    <div class="pres-copy">
-      <h2 id="presenceTitle">The tap opens a page you control</h2>
-      <p>Put your links, bookings and social profiles on one page. Print a QR code on the same card so anyone without NFC can open it too.</p>
-      <ul class="pres-list">
-        <li>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
-          <div><h3>One page for every link</h3><p>Bring your portfolio, booking page and social profiles together in a mobile-friendly page.</p></div>
-        </li>
-        <li>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20v1"/></svg></span>
-          <div><h3>A QR code on every card</h3><p>Print it on flyers and packaging, or send it in a message. It opens the same page as the tap.</p></div>
-        </li>
-        <li>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span>
-          <div><h3>Share it anywhere</h3><p>Paste your link in an Instagram, TikTok or X bio and send people straight to your details.</p></div>
-        </li>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design a card</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Get started</p>
+      <ul>
+        <li><a href="design.html">Browse designs</a></li>
+        <li><a href="editor.html">Start from blank</a></li>
+        <li><button id="editDetails" class="footer-link" type="button">Edit your details</button></li>
       </ul>
     </div>
-
-    <div class="pres-visual">
-      <div class="link-phone" aria-hidden="true">
-        <div class="link-phone-notch"></div>
-        <div class="lp-av" id="lAv">YN</div>
-        <div class="lp-name" id="lName">Your Name</div>
-        <div class="lp-role" id="lRole">Your role</div>
-        <div class="lp-links">
-          <div class="lp-link">My portfolio <i>›</i></div>
-          <div class="lp-link">Book a consultation <i>›</i></div>
-          <div class="lp-link">Latest YouTube video <i>›</i></div>
-          <div class="lp-link">Follow on Instagram <i>›</i></div>
-        </div>
-      </div>
-      <div class="float-card float-stat" aria-hidden="true">
-        <strong>1,280</strong>
-        <span>contacts saved this week (sample)</span>
-      </div>
-      <div class="float-card float-qr" aria-hidden="true">
-        <b>Scan to connect</b>
-        <div class="qr" id="qr"></div>
-        <span>Opens your card</span>
-      </div>
-    </div>
   </div>
-</section>
-
-<section class="about-block" id="features" aria-labelledby="featuresTitle">
-  <h2 id="featuresTitle">Why a digital business card?</h2>
-  <p class="features-intro">Everything a paper card can’t hold, one tap away. Turn each section on or off to suit your business.</p>
-  <div class="feature-grid" id="featureGrid"></div>
-</section>
-</main>
-
-<main id="contact" hidden>
-<section>
-  <h1>Contact us</h1>
-  <p>Send a question and it opens in your email app.</p>
-  <form id="form" style="max-width:480px">
-    <input id="fName" placeholder="Your name" aria-label="Your name" required>
-    <input id="fMail" type="email" placeholder="Your email" aria-label="Your email" required>
-    <textarea id="fMsg" rows="5" placeholder="Message" aria-label="Message" required></textarea>
-    <button>Send message</button>
-  </form>
-</section>
-</main>
-
-<footer>© <span id="year"></span> Crimson Prints. Demo page. <button id="editDetails" class="footer-link" type="button">Edit your details</button></footer>
-
-<script src="script.js"></script>
+  <p class="foot-base">© <span data-year></span> Crimson Prints. All rights reserved.</p>
+</footer>
+<script src="js/shared.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>

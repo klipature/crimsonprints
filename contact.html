@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Crimson Prints</title>
+<meta name="description" content="Ask Crimson Prints a question about NFC business cards, designs or getting a card made. Send a message and read the common questions.">
+<link rel="canonical" href="https://crimsonprints.vercel.app/contact">
+<meta name="theme-color" content="#e9eef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crimson Prints">
+<meta property="og:title" content="Contact | Crimson Prints">
+<meta property="og:description" content="Ask Crimson Prints a question about NFC business cards, designs or getting a card made. Send a message and read the common questions.">
+<meta property="og:url" content="https://crimsonprints.vercel.app/contact">
+<meta property="og:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimson Prints NFC business card tapping a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact | Crimson Prints">
+<meta name="twitter:description" content="Ask Crimson Prints a question about NFC business cards, designs or getting a card made. Send a message and read the common questions.">
+<meta name="twitter:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/contact.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does an NFC business card work?","acceptedAnswer":{"@type":"Answer","text":"The card holds a small chip that stores a link to your profile page. When someone holds their phone near it, the phone opens that link in the browser."}},{"@type":"Question","name":"Does the other person need an app?","acceptedAnswer":{"@type":"Answer","text":"No. Most recent phones can read an NFC card without an app. If a phone can’t, they can scan the QR code printed on the card instead."}},{"@type":"Question","name":"Can I change my details after the card is printed?","acceptedAnswer":{"@type":"Answer","text":"Yes. The card points to a page, so you can update that page without reprinting the card."}},{"@type":"Question","name":"Can I use my own logo and colours?","acceptedAnswer":{"@type":"Answer","text":"Yes. In the designer you can choose colours and a pattern, upload your logo, and download the front and back of your card."}},{"@type":"Question","name":"How do I ask for a card?","acceptedAnswer":{"@type":"Answer","text":"Use the “Request this card” button in the designer to email us your design details, or send us a message from this page."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-logo">
+      <img src="images/logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+    </div>
+    <h2 id="gateTitle">Welcome to Crimson Prints</h2>
+    <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
+    <label for="gName">Full name * <input id="gName" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
+    <label for="gRole">Role or business * <input id="gRole" autocomplete="organization-title" placeholder="e.g. Product Designer" required></label>
+    <label for="gMail">Email address * <input id="gMail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label for="gPhone">Phone number * <input id="gPhone" type="tel" autocomplete="tel" placeholder="+000 000 0000" required></label>
+    <p class="gate-err" id="gErr" role="alert" hidden></p>
+    <button class="gate-submit" type="submit">Continue to website →</button>
+  </form>
+</div>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="brand" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="48" height="48"><img src="images/logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design a card</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="page-head">
+  <p class="eyebrow">Contact</p>
+  <h1>Contact us</h1>
+  <p class="lead">Send a question and it opens in your email app, ready to send.</p>
+</section>
+
+<section class="contact-grid" aria-label="Send a message">
+  <form id="form" class="contact-form" novalidate>
+    <div class="field">
+      <label for="fName">Your name</label>
+      <input id="fName" autocomplete="name" aria-describedby="fNameErr" required>
+      <p class="field-err" id="fNameErr" hidden></p>
+    </div>
+    <div class="field">
+      <label for="fMail">Your email</label>
+      <input id="fMail" type="email" autocomplete="email" aria-describedby="fMailErr" required>
+      <p class="field-err" id="fMailErr" hidden></p>
+    </div>
+    <div class="field">
+      <label for="fTopic">What is it about?</label>
+      <select id="fTopic">
+        <option>General question</option>
+        <option>Card design help</option>
+        <option>Getting a card made</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fMsg">Message</label>
+      <textarea id="fMsg" rows="6" aria-describedby="fMsgErr" required></textarea>
+      <p class="field-err" id="fMsgErr" hidden></p>
+    </div>
+    <button class="btn" type="submit">Send message</button>
+    <p class="form-status" id="formStatus" role="status" hidden></p>
+  </form>
+  <aside class="contact-aside" aria-label="Other ways to get in touch">
+    <div class="info-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg></span><div><h2>Email</h2><p><a data-email href="mailto:hello@example.com">hello@example.com</a></p></div></div>
+    <div class="info-card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><h2>Not sure where to start?</h2><p>Browse the <a href="design.html">card designs</a> and customise one. You can email us your design from the editor.</p></div></div>
+  </aside>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <div class="section-head"><p class="eyebrow">FAQ</p><h2 id="faqTitle">Common questions</h2></div>
+  <details><summary>How does an NFC business card work?</summary><p>The card holds a small chip that stores a link to your profile page. When someone holds their phone near it, the phone opens that link in the browser.</p></details>
+<details><summary>Does the other person need an app?</summary><p>No. Most recent phones can read an NFC card without an app. If a phone can’t, they can scan the QR code printed on the card instead.</p></details>
+<details><summary>Can I change my details after the card is printed?</summary><p>Yes. The card points to a page, so you can update that page without reprinting the card.</p></details>
+<details><summary>Can I use my own logo and colours?</summary><p>Yes. In the designer you can choose colours and a pattern, upload your logo, and download the front and back of your card.</p></details>
+<details><summary>How do I ask for a card?</summary><p>Use the “Request this card” button in the designer to email us your design details, or send us a message from this page.</p></details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="index.html" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="40" height="40"><img src="images/logo-dark.png" class="logo-dark" alt="" width="40" height="40">Crimson Prints</a>
+      <p class="foot-about">NFC business cards you design yourself and update any time.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design a card</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Get started</p>
+      <ul>
+        <li><a href="design.html">Browse designs</a></li>
+        <li><a href="editor.html">Start from blank</a></li>
+        <li><button id="editDetails" class="footer-link" type="button">Edit your details</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-base">© <span data-year></span> Crimson Prints. All rights reserved.</p>
+</footer>
+<script src="js/shared.js" defer></script>
+<script src="js/contact.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card designs | Crimson Prints</title>
+<meta name="description" content="Browse Crimson Prints business card designs in four catalogs: Classic, Executive, Modern and Creative. Pick one, then customise colours, pattern, text and logo.">
+<link rel="canonical" href="https://crimsonprints.vercel.app/design">
+<meta name="theme-color" content="#e9eef6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crimson Prints">
+<meta property="og:title" content="Card designs | Crimson Prints">
+<meta property="og:description" content="Browse Crimson Prints business card designs in four catalogs: Classic, Executive, Modern and Creative. Pick one, then customise colours, pattern, text and logo.">
+<meta property="og:url" content="https://crimsonprints.vercel.app/design">
+<meta property="og:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimson Prints NFC business card tapping a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Card designs | Crimson Prints">
+<meta name="twitter:description" content="Browse Crimson Prints business card designs in four catalogs: Classic, Executive, Modern and Creative. Pick one, then customise colours, pattern, text and logo.">
+<meta name="twitter:image" content="https://crimsonprints.vercel.app/images/og-image.png">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-logo">
+      <img src="images/logo.png" class="logo-light" alt="Crimson Prints" width="56" height="56">
+      <img src="images/logo-dark.png" class="logo-dark" alt="Crimson Prints" width="56" height="56">
+    </div>
+    <h2 id="gateTitle">Welcome to Crimson Prints</h2>
+    <p class="gate-sub">Please enter your details below before accessing the website. We’ll use them to personalise your card preview.</p>
+    <label for="gName">Full name * <input id="gName" autocomplete="name" placeholder="e.g. Jordan Lee" required></label>
+    <label for="gRole">Role or business * <input id="gRole" autocomplete="organization-title" placeholder="e.g. Product Designer" required></label>
+    <label for="gMail">Email address * <input id="gMail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label for="gPhone">Phone number * <input id="gPhone" type="tel" autocomplete="tel" placeholder="+000 000 0000" required></label>
+    <p class="gate-err" id="gErr" role="alert" hidden></p>
+    <button class="gate-submit" type="submit">Continue to website →</button>
+  </form>
+</div>
+<button id="theme" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeLabel">Dark</span></button>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html" class="brand" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="48" height="48"><img src="images/logo-dark.png" class="logo-dark" alt="" width="48" height="48">Crimson Prints</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="design.html" aria-current="page">Design a card</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="page-head">
+  <div class="catalog-head">
+    <div>
+      <p class="eyebrow">Design catalogs</p>
+      <h1>Pick a card design</h1>
+      <p class="lead">Choose a starting point, then change the colours, text, pattern and logo. On a computer, hover a card to peek at the back.</p>
+    </div>
+    <a class="btn-outline" href="editor.html">Start from blank →</a>
+  </div>
+</section>
+<section class="catalog-body">
+  <div class="cat-tabs" id="catTabs" role="group" aria-label="Filter designs by catalog"><button class="cat-tab" type="button" aria-pressed="true" data-cat="all">All</button><button class="cat-tab" type="button" aria-pressed="false" data-cat="classic">Classic</button><button class="cat-tab" type="button" aria-pressed="false" data-cat="executive">Executive</button><button class="cat-tab" type="button" aria-pressed="false" data-cat="modern">Modern</button><button class="cat-tab" type="button" aria-pressed="false" data-cat="creative">Creative</button></div>
+  <div id="catalogs" aria-live="polite"><div class="cat-section"><div class="cat-section-head"><h2>Classic</h2><p>Timeless layouts built for everyday introductions.</p></div><div class="cat-grid">
+      <a class="cat-card" href="editor.html?design=crimson-sig" aria-label="Crimson Signature, None pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#9e1b32;color:#ffffff">
+              
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Your Name</strong><span>Founder</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#9e1b32;color:#ffffff">
+              
+              <div class="cat-back-top"><strong>Your Name</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Crimson Signature</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#9e1b32"></span><span class="cat-dot" style="background:#ffffff"></span> None</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=ivory-press" aria-label="Ivory Press, None pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#f8f5f0;color:#14213d">
+              
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Maya Chen</strong><span>Consultant</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#f8f5f0;color:#14213d">
+              
+              <div class="cat-back-top"><strong>Maya Chen</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Ivory Press</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#f8f5f0"></span><span class="cat-dot" style="background:#14213d"></span> None</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=royal-slate" aria-label="Royal Slate, Stripes pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#1f2f4d;color:#f8fafc">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#f8fafc" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Daniel Okoye</strong><span>Director</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#1f2f4d;color:#f8fafc">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#f8fafc" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-back-top"><strong>Daniel Okoye</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Royal Slate</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#1f2f4d"></span><span class="cat-dot" style="background:#f8fafc"></span> Stripes</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a></div></div><div class="cat-section"><div class="cat-section-head"><h2>Executive</h2><p>Rich, understated palettes for leadership and luxury brands.</p></div><div class="cat-grid">
+      <a class="cat-card" href="editor.html?design=midnight-gold" aria-label="Midnight Gold, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#111827;color:#ffb703">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffb703" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Elena Brooks</strong><span>Managing Partner</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#111827;color:#ffb703">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffb703" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Elena Brooks</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Midnight Gold</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#111827"></span><span class="cat-dot" style="background:#ffb703"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=obsidian-stripe" aria-label="Obsidian Stripe, Stripes pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#0b0f14;color:#e5e7eb">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#e5e7eb" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Marcus Reed</strong><span>Architect</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#0b0f14;color:#e5e7eb">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#e5e7eb" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-back-top"><strong>Marcus Reed</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Obsidian Stripe</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#0b0f14"></span><span class="cat-dot" style="background:#e5e7eb"></span> Stripes</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=forest-velvet" aria-label="Forest Velvet, None pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#163832;color:#f5e6c8">
+              
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Nadia Patel</strong><span>Creative Lead</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#163832;color:#f5e6c8">
+              
+              <div class="cat-back-top"><strong>Nadia Patel</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Forest Velvet</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#163832"></span><span class="cat-dot" style="background:#f5e6c8"></span> None</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a></div></div><div class="cat-section"><div class="cat-section-head"><h2>Modern</h2><p>Clean geometric energy for tech, startups, and studios.</p></div><div class="cat-grid">
+      <a class="cat-card" href="editor.html?design=electric-cobalt" aria-label="Electric Cobalt, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#1d4ed8;color:#ffffff">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffffff" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Liam Novak</strong><span>Product Designer</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#1d4ed8;color:#ffffff">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffffff" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Liam Novak</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Electric Cobalt</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#1d4ed8"></span><span class="cat-dot" style="background:#ffffff"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=graphite-signal" aria-label="Graphite Signal, Stripes pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#334155;color:#38bdf8">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#38bdf8" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Sora Takahashi</strong><span>Engineer</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#334155;color:#38bdf8">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#38bdf8" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-back-top"><strong>Sora Takahashi</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Graphite Signal</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#334155"></span><span class="cat-dot" style="background:#38bdf8"></span> Stripes</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=sandstone" aria-label="Sandstone Minimal, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#d6c7b2;color:#1f2937">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#1f2937" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Chloe Martin</strong><span>Strategist</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#d6c7b2;color:#1f2937">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#1f2937" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Chloe Martin</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Sandstone Minimal</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#d6c7b2"></span><span class="cat-dot" style="background:#1f2937"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a></div></div><div class="cat-section"><div class="cat-section-head"><h2>Creative</h2><p>Bold colour pairings that stand out at first tap.</p></div><div class="cat-grid">
+      <a class="cat-card" href="editor.html?design=amber-pulse" aria-label="Amber Pulse, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#ffb703;color:#14213d">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#14213d" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Tobi Adeyemi</strong><span>Photographer</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#ffb703;color:#14213d">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#14213d" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Tobi Adeyemi</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Amber Pulse</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#ffb703"></span><span class="cat-dot" style="background:#14213d"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=plum-studio" aria-label="Plum Studio, Stripes pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#581c87;color:#fde68a">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fde68a" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Aria Gomez</strong><span>Art Director</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#581c87;color:#fde68a">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fde68a" stroke-width="24" stroke-opacity=".16" fill="none"><line x1="-640" y1="638" x2="-2" y2="0"/><line x1="-550" y1="638" x2="88" y2="0"/><line x1="-460" y1="638" x2="178" y2="0"/><line x1="-370" y1="638" x2="268" y2="0"/><line x1="-280" y1="638" x2="358" y2="0"/><line x1="-190" y1="638" x2="448" y2="0"/><line x1="-100" y1="638" x2="538" y2="0"/><line x1="-10" y1="638" x2="628" y2="0"/><line x1="80" y1="638" x2="718" y2="0"/><line x1="170" y1="638" x2="808" y2="0"/><line x1="260" y1="638" x2="898" y2="0"/><line x1="350" y1="638" x2="988" y2="0"/><line x1="440" y1="638" x2="1078" y2="0"/><line x1="530" y1="638" x2="1168" y2="0"/><line x1="620" y1="638" x2="1258" y2="0"/><line x1="710" y1="638" x2="1348" y2="0"/><line x1="800" y1="638" x2="1438" y2="0"/><line x1="890" y1="638" x2="1528" y2="0"/><line x1="980" y1="638" x2="1618" y2="0"/></g></svg>
+              <div class="cat-back-top"><strong>Aria Gomez</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Plum Studio</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#581c87"></span><span class="cat-dot" style="background:#fde68a"></span> Stripes</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a>
+      <a class="cat-card" href="editor.html?design=coral-wave" aria-label="Coral Wave, Rings pattern. Customise this design">
+        <div class="cat-preview">
+          <div class="cat-flip">
+            <div class="cat-face cat-front" style="background:#be123c;color:#fff1f2">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff1f2" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-front-top"><span>Crimson Prints</span><span>)))</span></div>
+              <div class="cat-front-bottom"><strong>Noah Bennett</strong><span>Illustrator</span></div>
+            </div>
+            <div class="cat-face cat-back" style="background:#be123c;color:#fff1f2">
+              <svg viewBox="0 0 1012 638" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff1f2" stroke-width="24" stroke-opacity=".16" fill="none"><circle cx="1012" cy="0" r="80"/><circle cx="1012" cy="0" r="170"/><circle cx="1012" cy="0" r="260"/><circle cx="1012" cy="0" r="350"/><circle cx="1012" cy="0" r="440"/><circle cx="1012" cy="0" r="530"/><circle cx="1012" cy="0" r="620"/></g></svg>
+              <div class="cat-back-top"><strong>Noah Bennett</strong><span class="cat-peek-tag">Back peek</span></div>
+              <div class="cat-back-info">+000 000 0000<br>you@example.com<br>example.com</div>
+            </div>
+          </div>
+        </div>
+        <div class="cat-meta">
+          <div class="cat-meta-info">
+            <strong>Coral Wave</strong>
+            <span class="cat-meta-sub"><span class="cat-dot" style="background:#be123c"></span><span class="cat-dot" style="background:#fff1f2"></span> Rings</span>
+          </div>
+          <span class="cat-cta" aria-hidden="true">Customise →</span>
+        </div>
+      </a></div></div></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="index.html" aria-label="Crimson Prints, home"><img src="images/logo.png" class="logo-light" alt="" width="40" height="40"><img src="images/logo-dark.png" class="logo-dark" alt="" width="40" height="40">Crimson Prints</a>
+      <p class="foot-about">NFC business cards you design yourself and update any time.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design a card</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Get started</p>
+      <ul>
+        <li><a href="design.html">Browse designs</a></li>
+        <li><a href="editor.html">Start from blank</a></li>
+        <li><button id="editDetails" class="footer-link" type="button">Edit your details</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-base">© <span data-year></span> Crimson Prints. All rights reserved.</p>
+</footer>
+<script src="js/shared.js" defer></script>
+<script src="js/catalog.js" defer></script>
+<script src="js/design.js" defer></script>
+</body>
+</html>
